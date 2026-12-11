@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3528">
+  <title>Framed — every UK runner, scored</title>
+  <meta name="description" content="Framed scores every horse in every UK race against a 12-point form, yard, shape and paddock framework. Gold, silver and bronze for every race.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="application-name" content="Framed">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Framed">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the cards</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-lockup">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="3" fill="none" stroke="#c9a227" stroke-width="2"/>
+          <rect x="8" y="8" width="32" height="32" rx="2" fill="none" stroke="#e9e2cf" stroke-width="1.2" opacity=".75"/>
+          <rect x="14" y="14" width="20" height="20" rx="1" fill="#c9a227" opacity=".18"/>
+          <path d="M18 31V17h11v3.5h-7v3h6v3.3h-6V31z" fill="#f6f1e3"/>
+        </svg>
+        <div>
+          <div class="wordmark">FRAMED</div>
+          <div class="wordmark-sub">UK racecard scorer</div>
+        </div>
+      </div>
+      <div class="masthead-right">
+        <div class="date-line" id="dateLine">Friday 11 December 2026</div>
+        <div class="next-off" id="nextOff">Next off —</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab is-active" data-tab="podiums">Podiums</button>
+      <button class="tab" data-tab="medals">Medal board</button>
+      <button class="tab" data-tab="method">How it scores</button>
+    </nav>
+    <div class="ticker" id="ticker" aria-live="polite"></div>
+  </header>
+
+  <main id="main">
+    <section class="view is-active" id="view-podiums" aria-labelledby="podiums-title">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Friday card · all UK meetings</p>
+          <h1 id="podiums-title">Every runner. One frame.</h1>
+          <p class="lede">Ten paper points from form, conditions, yard intent and race shape. Two live paddock points ten minutes before the off. The top three in every race are framed gold, silver and bronze.</p>
+        </div>
+        <div class="intro-stats" id="introStats"></div>
+      </div>
+
+      <div class="toolbar" role="region" aria-label="Filters">
+        <div class="filter-row">
+          <div class="chips" id="meetingChips" aria-label="Meeting filter"></div>
+          <label class="switch">
+            <input type="checkbox" id="includeIreland">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>Include Dundalk (IRE)</span>
+          </label>
+        </div>
+        <div class="filter-row">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="searchInput" placeholder="Horse, jockey or trainer" autocomplete="off">
+          </label>
+          <label class="checkline">
+            <input type="checkbox" id="shortlistOnly">
+            <span>Only races with a 6+ paper score</span>
+          </label>
+          <button class="ghost-btn" id="resetBtn" type="button">Reset my checks</button>
+        </div>
+      </div>
+
+      <div id="raceList" class="race-list"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-medal">◎</div>
+        <h2>Nothing in the frame</h2>
+        <p>Try clearing the search or meeting filter.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-medals" aria-labelledby="medals-title" hidden>
+      <div class="page-intro compact">
+        <div>
+          <p class="eyebrow">The day at a glance</p>
+          <h1 id="medals-title">Gold, silver, bronze.</h1>
+          <p class="lede">The first, second and third pick in every race, ranked by the current score. Add paddock points and the board re-frames live.</p>
+        </div>
+        <div class="intro-stats" id="medalStats"></div>
+      </div>
+      <div class="medal-actions">
+        <p class="mini-note">Click any horse to open its 12-point card. Gold = 1st, silver = 2nd, bronze = 3rd.</p>
+        <button class="ghost-btn" id="copyBtn" type="button">Copy medal list</button>
+      </div>
+      <div class="medal-board" id="medalBoard"></div>
+    </section>
+
+    <section class="view" id="view-method" aria-labelledby="method-title" hidden>
+      <div class="page-intro compact">
+        <div>
+          <p class="eyebrow">The frame</p>
+          <h1 id="method-title">How the 12 points work.</h1>
+          <p class="lede">The paper score is out of 10 and is automatic. The paddock score is out of 2 and is deliberately yours. Shortlist at 6+/10 on paper; back at 8+/12 once the paddock check is in.</p>
+        </div>
+        <div class="threshold-key">
+          <div><strong>6+</strong><span>paper shortlist</span></div>
+          <div><strong>8+</strong><span>back after paddock</span></div>
+        </div>
+      </div>
+      <div class="method-grid" id="methodGrid"></div>
+      <div class="method-footer">
+        <div class="method-note">
+          <h2>What the auto-score can and cannot see</h2>
+          <p>The card feed supplies form, course and trip wins, going records, weight and official rating, trainer and jockey records, days since a run, headgear and running comments. The app turns those into transparent one-point checks, with the evidence shown on every line.</p>
+          <p>It cannot see a horse's temperament in the preliminaries, a late drift in the market, a trainer's stable tour, or a jockey's tactical intent. That is why the last two points stay manual — and why the app calls the paper score a shortlist, not a bet.</p>
+        </div>
+        <div class="method-note">
+          <h2>House rules for the auto-checks</h2>
+          <ul>
+            <li><strong>Recent form:</strong> a top-three finish in the last three starts, or a valid excuse (U, B, F, P, R) in the latest three form figures.</li>
+            <li><strong>Track &amp; trip:</strong> a course win or a win over today's trip; placed at both counts as "suited".</li>
+            <li><strong>Ground:</strong> a win or place on today's exact going band. The going is taken from the meeting summary.</li>
+            <li><strong>Weight / rating:</strong> handicap runners must be ahead of the field median on both weight-for-rating and official rating; non-handicaps use class versus the field median. No claim data is present, so claims are not invented.</li>
+            <li><strong>Hot stable:</strong> a Sporting Life hot-trainer flag, or 18%+ strike rate / 50%+ place rate over the last 14 days.</li>
+            <li><strong>Jockey:</strong> the yard's #1 rider (minimum 10 rides, 25% share), a hot-jockey flag, a 20%+ striker over 180 days, or a 30%+ trainer-jockey combination.</li>
+            <li><strong>Routine:</strong> a 14–60 day return, or a genuine multi-runner yard travelling companion with a fresh return.</li>
+            <li><strong>Pace / clean air:</strong> derived from recent running comments, field size and draw. These are aids, not certainties.</li>
+            <li><strong>Headgear:</strong> any blinkers, cheekpieces or tongue-tie, first-time or proven.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>For information and entertainment.</strong> Not betting advice. Racing is unpredictable; a score is a way of ordering the evidence, not a guarantee. If gambling stops being fun, stop. 18+.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>FRAMED</strong>
+      <span>Built from the 12-point card framework.</span>
+    </div>
+    <div id="footerMeta">Data —</div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow" id="drawerRace">Race</p>
+        <h2 id="drawerTitle">Horse</h2>
+        <p class="drawer-sub" id="drawerSub"></p>
+      </div>
+      <button class="icon-btn" id="drawerClose" aria-label="Close horse card">×</button>
+    </div>
+    <div class="drawer-score" id="drawerScore"></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <button class="ghost-btn" id="drawerReset" type="button">Reset this horse to auto</button>
+      <p>Paddock points are saved on this device.</p>
+    </div>
+  </aside>
+
+  <div class="install-banner" id="installBanner" hidden>
+    <span class="install-mark" aria-hidden="true">F</span>
+    <p id="installText">Install Framed for quick access and offline use.</p>
+    <button class="install-action" id="installBtn" type="button" hidden>Install</button>
+    <button class="install-close" id="installDismiss" type="button" aria-label="Dismiss install prompt">×</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/latest.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
